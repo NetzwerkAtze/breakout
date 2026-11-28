@@ -6,7 +6,12 @@ import javafx.scene.effect.BlurType;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
@@ -78,9 +83,102 @@ public class Menu {
         tmp2.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
         overlay.getChildren().add(tmp2);
     }
+    public void showControlls() {
+        overlay.getChildren().clear();
+
+        Text controls = new Text("Controls");
+        controls.setFont(new Font(fontSize));
+        controls.setX(root.getScene().getWidth()/2 - controls.getLayoutBounds().getCenterX());
+        controls.setY(20 + fontSize);
+        controls.setFill(Color.web("#e8f0ff"));
+        controls.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(controls);
+
+        StackPane keyR = createKeyIcon("R", fontSize);
+        keyR.setLayoutX(root.getScene().getWidth() / 3);
+        keyR.setLayoutY(root.getScene().getHeight() / 6);
+        overlay.getChildren().add(keyR);
+        Text keyRText = new Text("Reset Level");
+        keyRText.setFont(new Font(fontSize / 2));
+        keyRText.setX(root.getScene().getWidth() / 3 * 2);
+        keyRText.setY(keyR.getLayoutY() + fontSize / 2);
+        keyRText.setFill(Color.web("#e8f0ff"));
+        keyRText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(keyRText);
+
+        StackPane keyP = createKeyIcon("P", fontSize);
+        keyP.setLayoutX(root.getScene().getWidth() / 3);
+        keyP.setLayoutY(root.getScene().getHeight() / 6 * 2);
+        overlay.getChildren().add(keyP);
+        Text keyPText = new Text("Pause");
+        keyPText.setFont(new Font(fontSize / 2));
+        keyPText.setX(root.getScene().getWidth() / 3 * 2);
+        keyPText.setY(keyP.getLayoutY() + fontSize / 2);
+        keyPText.setFill(Color.web("#e8f0ff"));
+        keyPText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(keyPText);
+
+        StackPane keyLeft = createKeyIcon("←", fontSize);
+        keyLeft.setLayoutX(root.getScene().getWidth() / 3 - fontSize);
+        keyLeft.setLayoutY(root.getScene().getHeight() / 6 * 3);
+        overlay.getChildren().add(keyLeft);
+        StackPane keyRight = createKeyIcon("→", fontSize);
+        keyRight.setLayoutX(root.getScene().getWidth() / 3 + fontSize);
+        keyRight.setLayoutY(root.getScene().getHeight() / 6 * 3);
+        overlay.getChildren().add(keyRight);
+        Text arrowText = new Text("Move Paddle");
+        arrowText.setFont(new Font(fontSize / 2));
+        arrowText.setX(root.getScene().getWidth() / 3 * 2);
+        arrowText.setY(keyRight.getLayoutY() + fontSize / 2);
+        arrowText.setFill(Color.web("#e8f0ff"));
+        arrowText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(arrowText);
+
+        StackPane keySpace = createKeyIcon("SPACE", fontSize * 4);
+        keySpace.setLayoutX(root.getScene().getWidth() / 3 - (fontSize * 3/2));
+        keySpace.setLayoutY(root.getScene().getHeight() / 6 * 4);
+        overlay.getChildren().add(keySpace);
+        Text spaceKeyText = new Text("Start Ball");
+        spaceKeyText.setFont(new Font(fontSize / 2));
+        spaceKeyText.setX(root.getScene().getWidth() / 3 * 2);
+        spaceKeyText.setY(keySpace.getLayoutY() + fontSize / 2);
+        spaceKeyText.setFill(Color.web("#e8f0ff"));
+        spaceKeyText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(spaceKeyText);
+
+        StackPane keyEnter = createKeyIcon("ENTER", fontSize * 3);
+        keyEnter.setLayoutX(root.getScene().getWidth() / 3 - (fontSize / (3/2)));
+        keyEnter.setLayoutY(root.getScene().getHeight() / 6 * 5);
+        overlay.getChildren().add(keyEnter);
+        Text EnterKeyText = new Text("Confirm");
+        EnterKeyText.setFont(new Font(fontSize / 2));
+        EnterKeyText.setX(root.getScene().getWidth() / 3 * 2);
+        EnterKeyText.setY(keyEnter.getLayoutY() + fontSize / 2);
+        EnterKeyText.setFill(Color.web("#e8f0ff"));
+        EnterKeyText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
+        overlay.getChildren().add(EnterKeyText);
+    }
     public void endFrame() {
         if (startText.getOpacity() <= 0 || startText.getOpacity() >= 1.1)
             opacitiyValue = -opacitiyValue;
         startText.setOpacity(startText.getOpacity() + opacitiyValue);
+    }
+    private StackPane createKeyIcon(String label, double width) {
+        Rectangle cap = new Rectangle(width, fontSize);
+        cap.setArcWidth(10);
+        cap.setArcHeight(10);
+        cap.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.web("#2a3a5c")),
+                new Stop(1, Color.web("#141c30"))));
+        cap.setStroke(Color.web("#4da3ff"));
+        cap.setStrokeWidth(1.5);
+
+        Text text = new Text(label);
+        text.setFont(new Font(fontSize * 0.6));
+        text.setFill(Color.web("#e8f0ff"));
+
+        StackPane key = new StackPane(cap, text);
+        key.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.6), 0, 0, 0, 3));
+        return key;
     }
 }
