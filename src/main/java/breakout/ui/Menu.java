@@ -100,7 +100,7 @@ public class Menu {
         overlay.getChildren().add(keyR);
         Text keyRText = new Text("Reset Level");
         keyRText.setFont(new Font(fontSize / 2));
-        keyRText.setX(root.getScene().getWidth() / 3 * 2);
+        keyRText.setX(root.getScene().getWidth() / 3 * 2 - keyRText.getLayoutBounds().getCenterX());
         keyRText.setY(keyR.getLayoutY() + fontSize / 2);
         keyRText.setFill(Color.web("#e8f0ff"));
         keyRText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
@@ -112,7 +112,7 @@ public class Menu {
         overlay.getChildren().add(keyP);
         Text keyPText = new Text("Pause");
         keyPText.setFont(new Font(fontSize / 2));
-        keyPText.setX(root.getScene().getWidth() / 3 * 2);
+        keyPText.setX(root.getScene().getWidth() / 3 * 2 - keyPText.getLayoutBounds().getCenterX());
         keyPText.setY(keyP.getLayoutY() + fontSize / 2);
         keyPText.setFill(Color.web("#e8f0ff"));
         keyPText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
@@ -128,7 +128,7 @@ public class Menu {
         overlay.getChildren().add(keyRight);
         Text arrowText = new Text("Move Paddle");
         arrowText.setFont(new Font(fontSize / 2));
-        arrowText.setX(root.getScene().getWidth() / 3 * 2);
+        arrowText.setX(root.getScene().getWidth() / 3 * 2 - arrowText.getLayoutBounds().getCenterX());
         arrowText.setY(keyRight.getLayoutY() + fontSize / 2);
         arrowText.setFill(Color.web("#e8f0ff"));
         arrowText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
@@ -140,7 +140,7 @@ public class Menu {
         overlay.getChildren().add(keySpace);
         Text spaceKeyText = new Text("Start Ball");
         spaceKeyText.setFont(new Font(fontSize / 2));
-        spaceKeyText.setX(root.getScene().getWidth() / 3 * 2);
+        spaceKeyText.setX(root.getScene().getWidth() / 3 * 2 - spaceKeyText.getLayoutBounds().getCenterX());
         spaceKeyText.setY(keySpace.getLayoutY() + fontSize / 2);
         spaceKeyText.setFill(Color.web("#e8f0ff"));
         spaceKeyText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
@@ -152,7 +152,7 @@ public class Menu {
         overlay.getChildren().add(keyEnter);
         Text EnterKeyText = new Text("Confirm");
         EnterKeyText.setFont(new Font(fontSize / 2));
-        EnterKeyText.setX(root.getScene().getWidth() / 3 * 2);
+        EnterKeyText.setX(root.getScene().getWidth() / 3 * 2 - EnterKeyText.getLayoutBounds().getCenterX());
         EnterKeyText.setY(keyEnter.getLayoutY() + fontSize / 2);
         EnterKeyText.setFill(Color.web("#e8f0ff"));
         EnterKeyText.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.web("#4da3ff"), 20, 0.3, 0, 0));
